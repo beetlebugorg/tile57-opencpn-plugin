@@ -25,6 +25,24 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: [
+    [
+      './kit/plugin.js',
+      {
+        glyph: 'oc',
+        name: 'tile57 OpenCPN plugin',
+        links: [
+          {href: '/', label: 'Docs', keep: true},
+          {href: 'https://github.com/beetlebugorg/tile57-opencpn-plugin', label: 'GitHub'},
+        ],
+        sibs: [
+          {href: 'https://beetlebug.org/tile57/', label: 'tile57'},
+          {href: 'https://beetlebug.org/lookout-marine/', label: 'lookout marine'},
+        ],
+      },
+    ],
+  ],
+
   presets: [
     [
       'classic',
