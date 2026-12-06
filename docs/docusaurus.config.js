@@ -29,6 +29,7 @@ const config = {
     [
       './kit/plugin.js',
       {
+        menu: {url: 'https://beetlebug.org/tile57-opencpn-plugin/', glyph: 'oc', name: 'tile57 OpenCPN plugin', note: 'tile57 charts in OpenCPN'},
         glyph: 'oc',
         name: 'tile57 OpenCPN plugin',
         links: [
