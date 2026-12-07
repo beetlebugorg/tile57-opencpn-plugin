@@ -3,3 +3,7 @@ build/
 *.so
 *.a
 build-linux/
+
+# Flight Manual: the site and the cache of the model of the search by meaning.
+_site/
+.fm-cache/

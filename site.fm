@@ -1,0 +1,31 @@
+# The docs site of the tile57 OpenCPN plugin, built by Flight Manual:
+#
+#   flight-manual build -strict _site
+#
+# The page paths keep the URLs of the old Docusaurus site. The plugin
+# docs/fm/docusaurus.tcl reads the front matter and the admonitions of
+# the pages.
+format  1
+title   {tile57 OpenCPN plugin}
+url     https://beetlebug.org/tile57-opencpn-plugin/
+description {The tile57 OpenCPN plugin draws S-57 and S-101 charts in OpenCPN with the tile57 chart engine.}
+repo    https://github.com/beetlebugorg/tile57-opencpn-plugin
+style   docs/fm/style
+panel   1
+plugins docs/fm/docusaurus.tcl
+allow   file
+icons   {docs/fm/favicon.svg}
+image   img/hero.png
+assets {
+    docs/static/img  img
+    docs/static/kit  kit
+}
+pages {
+    docs/docs/intro.md            ""                "Introduction"
+    docs/docs/building.md         building/         "Building"
+    docs/docs/getting-started.md  getting-started/  "Getting Started"
+    docs/docs/architecture.md     architecture/     "Architecture"
+    docs/docs/rendering.md        rendering/        "Rendering"
+    docs/docs/settings.md         settings/         "Settings"
+    docs/docs/limitations.md      limitations/      "Known Limitations"
+}
