@@ -133,11 +133,13 @@ for installing and loading charts.
 ## Documentation
 
 The full docs live at
-**<https://beetlebugorg.github.io/tile57-opencpn-plugin/>** and are built from
-`docs/` (Docusaurus) and deployed by GitHub Actions. Build them locally with:
+**<https://beetlebugorg.github.io/tile57-opencpn-plugin/>**.
+[Flight Manual](https://beetlebug.org/flight-manual/) builds them from `site.fm`
+and the pages in `docs/docs/`, and GitHub Actions deploys them. To see them on
+your computer, run this at the top of the repository:
 
 ```sh
-cd docs && npm install && npm start
+flight-manual serve
 ```
 
 ## Licensing

@@ -59,5 +59,5 @@ that toggle.
 S-52 symbolizes in millimetres, so the plugin scales symbols, text, and line widths to
 your display's true physical pixel density (from OpenCPN's reported display size).
 Calibration and cull tuning are available through the
-[environment knobs](./rendering.md#environment-knobs) (`TILE57_SIZE`, `TILE57_CALIB`,
+[environment knobs](./rendering.md#environment-variables) (`TILE57_SIZE`, `TILE57_CALIB`,
 `TILE57_DECLUTTER`) if a display reports its size inaccurately.
