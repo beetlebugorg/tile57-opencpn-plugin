@@ -66,7 +66,7 @@ the plugin:
 ```sh
 git clone --recursive https://github.com/beetlebugorg/tile57-opencpn-plugin.git
 
-# build the tile57 engine (needs Zig 0.16; sibling directory by default)
+# build the tile57 engine (needs Zig 0.17.1; sibling directory by default)
 git clone --recursive https://github.com/beetlebugorg/tile57.git
 ( cd tile57 && zig build -Doptimize=ReleaseFast )
 

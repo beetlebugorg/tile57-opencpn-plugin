@@ -17,7 +17,7 @@ API** (vendored as a git submodule).
   version OpenCPN uses — 3.2.x)
 - **OpenGL** and **GLEW**
 - **[tile57](https://github.com/beetlebugorg/tile57)** built as a static library
-  (`libtile57.a` + `include/tile57.h`), which needs **Zig 0.16** to build
+  (`libtile57.a` + `include/tile57.h`), which needs **Zig 0.17.1** to build
 
 The OpenCPN plugin API is vendored as the `opencpn-libs` submodule (its
 header-only `api-18` target, matching the `opencpn_plugin_118` base class), so **no

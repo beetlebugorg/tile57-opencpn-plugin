@@ -18,7 +18,7 @@ permissions:
 # The engine commit the plugin builds against. ci.yml carries the same pin —
 # bump both together when tracking a new engine.
 env:
-  TILE57_REF: 60fd2c4f38e0e338b1d982c91686385d0e6c3d3a
+  TILE57_REF: daafc9f133bde1de0b8c3456f6b7098cda688cd9
 
 jobs:
   linux:
@@ -47,7 +47,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
 
       - name: Build tile57 (static lib)
         working-directory: tile57
@@ -105,7 +105,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
 
       - name: Build tile57 (MSVC-ABI static lib)
         working-directory: tile57
@@ -163,7 +163,7 @@ jobs:
         os: [macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
-      OCPN_PKG_URL: https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.0/OpenCPN_5.14.0-universal%2B17193.91f3b6743-14.pkg
+      OCPN_PKG_URL: https://github.com/OpenCPN/OpenCPN/releases/download/Release_5.14.2/OpenCPN_5.14.2-universal+18284.bd6986a08-14.pkg
     steps:
       - name: Checkout plugin (with submodules)
         uses: actions/checkout@v7
@@ -181,7 +181,7 @@ jobs:
       - name: Install Zig
         uses: mlugg/setup-zig@v2
         with:
-          version: 0.16.0
+          version: 0.17.1
 
       - name: Build tile57 (static lib)
         working-directory: tile57
