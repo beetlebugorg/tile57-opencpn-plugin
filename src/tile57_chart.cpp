@@ -1143,7 +1143,7 @@ wxString ChartTile57::QueryDescription(double lon, double lat) const {
     // The tile-portray worker uses the same (unsynchronized) tile57 handle; one
     // caller at a time. Worst case this waits out one in-flight tile portray.
     std::lock_guard<std::mutex> lock(renderer_.portray_mutex());
-    tile57_chart_query(ch, lon, lat, last_zoom_, &cb, nullptr);
+    tile57_chart_query(ch, lon, lat, last_zoom_, &mariner_, &cb, nullptr);
     if (hits.empty())
         return wxEmptyString;
     return build_query_html(hits);
