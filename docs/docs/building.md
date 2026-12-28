@@ -15,7 +15,7 @@ API** (vendored as a git submodule).
 - A **C++17** compiler and **CMake ≥ 3.16**
 - **wxWidgets** with the `core`, `base`, and `gl` components (the same major
   version OpenCPN uses — 3.2.x)
-- **OpenGL** and **GLEW**
+- **OpenGL**, and **GLEW** on Linux and Windows (macOS needs none)
 - **[tile57](https://github.com/beetlebugorg/tile57)** built as a static library
   (`libtile57.a` + `include/tile57.h`), which needs **Zig 0.17.1** to build
 
@@ -72,7 +72,7 @@ A plugin module on Linux is allowed to leave the OpenCPN base-class and
 
 ### macOS
 
-Point CMake at Homebrew so it finds GLEW and wxWidgets:
+Point CMake at Homebrew so it finds wxWidgets:
 
 ```bash
 cmake -S . -B build \

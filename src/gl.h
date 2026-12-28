@@ -1,9 +1,18 @@
-// gl.h — desktop OpenGL headers (via GLEW) and the GLSL version prologue.
+// gl.h — desktop OpenGL headers and the GLSL version prologue.
+//
+// Linux and Windows load the entry points with GLEW. macOS exports all of them
+// from its OpenGL framework, so the plugin links no GLEW there: OpenCPN.app does
+// not bring one, and a Mac without Homebrew could not load the plugin.
 //
 // Shader bodies in the .cpp files carry no #version line; compile() prepends
 // T57_GLSL_VERSION. OpenCPN provides the GL context; we only load entry points.
 #pragma once
+#ifdef __APPLE__
+#include <OpenGL/gl.h>
+#include <OpenGL/glext.h>
+#else
 #include <GL/glew.h>
+#endif
 
 // GLSL 1.20 / GL 2.1: OpenCPN provides a legacy compatibility context (macOS
 // caps legacy GL at 2.1 / GLSL 1.20; a core profile would be needed for 3.30).
@@ -11,11 +20,13 @@
 // locations explicitly rather than with layout(location=…), and use no VAOs.
 #define T57_GLSL_VERSION "#version 120\n"
 
+#ifdef __APPLE__
+static inline bool t57_gl_loader_init() { return true; }
+#else
 // Load GL entry points, running glewInit() ONCE (until it succeeds). glewInit is a
-// heavy dyld symbol-lookup storm on macOS (hundreds of dlsym over the export trie),
-// and ensure_gl() runs per ChartRenderer — once per quilt cell, and again for every
-// newly-visible cell as you pan — so re-running it made glewInit ~99% of render time
-// (Instruments). The entry points are global to the process GL context, so one
+// heavy storm of symbol lookups (hundreds of entry points), and ensure_gl() runs per
+// ChartRenderer — once per quilt cell, and again for every newly-visible cell as you
+// pan. The entry points are global to the process GL context, so one
 // successful init serves every renderer. Self-healing: retries if a call ever fails,
 // so it never caches a bad result.
 static inline bool t57_gl_loader_init() {
@@ -31,3 +42,4 @@ static inline bool t57_gl_loader_init() {
     loaded = (e == GLEW_OK) || (glCreateProgram != nullptr && glGenBuffers != nullptr);
     return loaded;
 }
+#endif

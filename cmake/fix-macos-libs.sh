@@ -64,3 +64,14 @@ if [ "$changed" -gt 0 ]; then
     codesign --remove-signature "$plugin" 2>/dev/null || true
     codesign --force --sign - "$plugin" && echo "fix-macos-libs.sh: re-signed (ad-hoc)."
 fi
+
+# Each library must be a part of macOS or of OpenCPN.app. A path of Homebrew works
+# only on the computer that built the plugin, and OpenCPN gives no reason when a
+# plugin does not load.
+other=$(otool -L "$plugin" | awk 'NR > 1 {print $1}' \
+    | grep -vE '^(/System/|/usr/lib/|@executable_path/\.\./Frameworks/)|/libtile57_pi\.dylib$' || true)
+if [ -n "$other" ]; then
+    echo "fix-macos-libs.sh: ERROR: a Mac without these files cannot load the plugin:"
+    echo "$other"
+    exit 1
+fi

@@ -214,7 +214,7 @@ jobs:
       # installs its script as wx-config-3.2 to avoid clashing with the main
       # formula, so Configure names it explicitly.
       - name: Install build dependencies
-        run: brew install wxwidgets@3.2 glew
+        run: brew install wxwidgets@3.2
 
       # Extract the app from the release pkg without installing it. The pkg's
       # install-location IS /Applications/OpenCPN.app, so its payload root is the

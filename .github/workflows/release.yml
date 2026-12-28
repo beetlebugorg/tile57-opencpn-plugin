@@ -188,7 +188,7 @@ jobs:
         run: zig build lib -Doptimize=ReleaseFast
 
       - name: Install build dependencies
-        run: brew install wxwidgets@3.2 glew
+        run: brew install wxwidgets@3.2
 
       - name: Fetch OpenCPN.app (bundled wxWidgets to retarget against)
         id: ocpn

@@ -53,13 +53,13 @@ src/chart_programs.*     the GLSL 1.20 programs and vertex stream bindings
 src/chart_atlases.*      symbol and glyph atlas textures, halo colors
 src/gl_objects.h         move-only owners for GL objects
 src/build_charts.*       Build Charts dialog: bulk-bake an ENC root to *.pmtiles
-src/gl.h                 GL headers (GLEW) and the GLSL version prologue
+src/gl.h                 GL headers (GLEW, and none on macOS) and the GLSL version prologue
 opencpn-libs/            OpenCPN plugin API (git submodule; api-19 -> ocpn::api)
 ```
 
 ## Quick build
 
-Requires a C++17 compiler, CMake ≥ 3.16, wxWidgets (with `gl`), OpenGL and GLEW, plus
+Requires a C++17 compiler, CMake ≥ 3.16, wxWidgets (with `gl`), OpenGL and GLEW (not on macOS), plus
 **tile57** built as a static library. Clone with submodules, build tile57, then build
 the plugin:
 

@@ -130,32 +130,30 @@ endif()
 # from the OpenCPN process at load time.
 find_package(wxWidgets REQUIRED COMPONENTS gl html core base)
 find_package(OpenGL REQUIRED)
-# GLEW: "GLEW" on macOS/Linux (Homebrew / distro), "glew32" on Windows.
-find_library(GLEW_LIB NAMES GLEW glew32 glew32s REQUIRED
-  HINTS "${OCPN_SRC_DIR}/cache/buildwin")
-# GLEW's headers are NOT on the compiler's default search path on macOS (Homebrew
-# under /opt/homebrew or /usr/local). Previously <GL/glew.h> was found only
-# incidentally via wxWidgets' include dir, so a clean/relocated build could lose it.
-# Resolve it explicitly (mirrors where find_library found libGLEW).
-find_path(GLEW_INCLUDE_DIR GL/glew.h
-  HINTS /opt/homebrew/include /usr/local/include)
-if(NOT GLEW_INCLUDE_DIR AND WIN32)
-  # OpenCPN's cache ships glew.h unprefixed (cache/buildwin/include/glew/glew.h) but
-  # the sources — like GLEW's own docs — include <GL/glew.h>. Synthesise the GL/
-  # directory the include expects rather than making every user copy headers around.
-  find_path(_glew_h glew.h HINTS "${OCPN_SRC_DIR}/cache/buildwin/include/glew")
-  if(_glew_h)
-    file(WRITE "${CMAKE_BINARY_DIR}/glew-shim/GL/glew.h" "#include \"${_glew_h}/glew.h\"\n")
-    # FORCE: find_path above already cached GLEW_INCLUDE_DIR-NOTFOUND, and a plain
-    # set(CACHE) will not overwrite an existing entry. Only reached when the search
-    # failed, so an explicit -DGLEW_INCLUDE_DIR still wins (find_path leaves it alone).
-    set(GLEW_INCLUDE_DIR "${CMAKE_BINARY_DIR}/glew-shim" CACHE PATH
-        "directory containing GL/glew.h" FORCE)
+# GLEW: "GLEW" on Linux (distro), "glew32" on Windows. macOS needs none: its OpenGL
+# framework exports each entry point, and OpenCPN.app brings no GLEW (src/gl.h).
+if(NOT APPLE)
+  find_library(GLEW_LIB NAMES GLEW glew32 glew32s REQUIRED
+    HINTS "${OCPN_SRC_DIR}/cache/buildwin")
+  find_path(GLEW_INCLUDE_DIR GL/glew.h)
+  if(NOT GLEW_INCLUDE_DIR AND WIN32)
+    # OpenCPN's cache ships glew.h unprefixed (cache/buildwin/include/glew/glew.h) but
+    # the sources — like GLEW's own docs — include <GL/glew.h>. Synthesise the GL/
+    # directory the include expects rather than making every user copy headers around.
+    find_path(_glew_h glew.h HINTS "${OCPN_SRC_DIR}/cache/buildwin/include/glew")
+    if(_glew_h)
+      file(WRITE "${CMAKE_BINARY_DIR}/glew-shim/GL/glew.h" "#include \"${_glew_h}/glew.h\"\n")
+      # FORCE: find_path above already cached GLEW_INCLUDE_DIR-NOTFOUND, and a plain
+      # set(CACHE) will not overwrite an existing entry. Only reached when the search
+      # failed, so an explicit -DGLEW_INCLUDE_DIR still wins (find_path leaves it alone).
+      set(GLEW_INCLUDE_DIR "${CMAKE_BINARY_DIR}/glew-shim" CACHE PATH
+          "directory containing GL/glew.h" FORCE)
+    endif()
   endif()
-endif()
-if(NOT GLEW_INCLUDE_DIR)
-  message(FATAL_ERROR "GL/glew.h not found. Install GLEW, or point -DGLEW_INCLUDE_DIR "
-                      "at the directory containing GL/glew.h.")
+  if(NOT GLEW_INCLUDE_DIR)
+    message(FATAL_ERROR "GL/glew.h not found. Install GLEW, or point -DGLEW_INCLUDE_DIR "
+                        "at the directory containing GL/glew.h.")
+  endif()
 endif()
 include(${wxWidgets_USE_FILE})
 
